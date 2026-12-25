@@ -1,0 +1,860 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>头条今日头条_资讯推荐平台_热点新闻聚合</title>
+<meta name="description" content="头条今日头条是专注热点资讯与兴趣推荐的聚合平台，提供时政、财经、科技、体育、娱乐等频道内容，支持个性化订阅与实时更新。">
+<meta name="keywords" content="头条今日头条,资讯推荐平台,热点新闻聚合,个性化阅读">
+<meta name="author" content="头条今日头条">
+<meta name="theme-color" content="#1f3a93">
+<link rel="canonical" href="https://www.toutiao-demo.example/">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebSite",
+  "name": "头条今日头条",
+  "alternateName": "头条今日头条资讯推荐平台",
+  "url": "https://www.toutiao-demo.example/",
+  "description": "头条今日头条是专注热点资讯与兴趣推荐的聚合平台，提供时政、财经、科技、体育、娱乐等频道内容。",
+  "inLanguage": "zh-CN",
+  "publisher": {
+    "@type": "Organization",
+    "name": "头条今日头条",
+    "url": "https://www.toutiao-demo.example/",
+    "logo": {
+      "@type": "ImageObject",
+      "url": "https://images.unsplash.com/photo-1495020689067-958852a7765e?auto=format&fit=crop&w=400&q=60"
+    }
+  }
+}
+</script>
+<style>
+:root{
+  --brand:#1f3a93;
+  --brand-2:#2f5bea;
+  --accent:#e8590c;
+  --ink:#141a2a;
+  --ink-2:#3b4761;
+  --muted:#6b7794;
+  --line:#dfe4f0;
+  --bg:#f4f6fb;
+  --card:#ffffff;
+  --soft:#eef2fd;
+  --radius:14px;
+  --shadow:0 10px 30px rgba(20,26,42,.08);
+  --shadow-hover:0 18px 42px rgba(31,58,147,.18);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  margin:0;
+  font-family:"PingFang SC","Hiragino Sans GB","Microsoft YaHei",system-ui,-apple-system,"Segoe UI",sans-serif;
+  color:var(--ink);
+  background:var(--bg);
+  line-height:1.75;
+  font-size:1rem;
+  -webkit-font-smoothing:antialiased;
+}
+img{max-width:100%;height:auto;display:block}
+a{color:inherit;text-decoration:none}
+h1,h2,h3{line-height:1.3;margin:0 0 .6em;font-weight:700}
+p{margin:0 0 1em}
+ul{margin:0;padding:0;list-style:none}
+button{font:inherit;cursor:pointer}
+
+/* 顶部 */
+.topbar{
+  position:sticky;top:0;z-index:50;
+  background:rgba(255,255,255,.92);
+  backdrop-filter:saturate(180%) blur(12px);
+  border-bottom:1px solid var(--line);
+}
+.topbar-inner{
+  max-width:1180px;margin:0 auto;padding:.7rem 1.1rem;
+  display:flex;align-items:center;gap:1rem;
+}
+.logo{
+  display:flex;align-items:center;gap:.5rem;
+  font-weight:800;font-size:1.15rem;color:var(--brand);
+  letter-spacing:.02em;white-space:nowrap;
+}
+.logo-mark{
+  width:30px;height:30px;border-radius:9px;flex:0 0 auto;
+  background:linear-gradient(135deg,var(--brand),var(--brand-2));
+  display:grid;place-items:center;color:#fff;font-size:.8rem;font-weight:800;
+}
+.nav{margin-left:auto;display:flex;align-items:center;gap:.2rem}
+.nav a{
+  padding:.42rem .72rem;border-radius:9px;font-size:.93rem;color:var(--ink-2);
+  transition:background .2s,color .2s;
+}
+.nav a:hover,.nav a:focus-visible{background:var(--soft);color:var(--brand);outline:none}
+.nav a.active{background:var(--brand);color:#fff}
+.burger{
+  display:none;margin-left:auto;width:42px;height:38px;border-radius:10px;
+  border:1px solid var(--line);background:#fff;padding:0;
+  align-items:center;justify-content:center;flex-direction:column;gap:5px;
+}
+.burger span{width:18px;height:2px;background:var(--ink-2);border-radius:2px;transition:.25s}
+.burger[aria-expanded="true"] span:nth-child(1){transform:translateY(7px) rotate(45deg)}
+.burger[aria-expanded="true"] span:nth-child(2){opacity:0}
+.burger[aria-expanded="true"] span:nth-child(3){transform:translateY(-7px) rotate(-45deg)}
+
+/* 主视觉 */
+.hero{
+  position:relative;overflow:hidden;
+  background:
+    radial-gradient(1100px 480px at 15% -10%, rgba(47,91,234,.16), transparent 60%),
+    radial-gradient(900px 420px at 92% 8%, rgba(232,89,12,.13), transparent 62%),
+    linear-gradient(180deg,#ffffff, var(--bg) 78%);
+  border-bottom:1px solid var(--line);
+}
+.hero-inner{
+  max-width:1180px;margin:0 auto;padding:3rem 1.1rem 2.6rem;
+  display:grid;grid-template-columns:1.05fr .95fr;gap:2.4rem;align-items:center;
+}
+.eyebrow{
+  display:inline-flex;align-items:center;gap:.5rem;
+  background:var(--soft);color:var(--brand);
+  font-size:.82rem;font-weight:700;padding:.32rem .8rem;border-radius:999px;
+  margin-bottom:1rem;
+}
+.eyebrow .dot{width:7px;height:7px;border-radius:50%;background:var(--accent);animation:pulse 1.8s ease-in-out infinite}
+@keyframes pulse{0%,100%{opacity:1}50%{opacity:.35}}
+.hero h1{font-size:2.4rem;letter-spacing:-.01em;margin-bottom:.55rem}
+.hero h1 em{font-style:normal;color:var(--brand)}
+.hero p.lead{font-size:1.06rem;color:var(--ink-2);max-width:34rem}
+.hero-actions{display:flex;flex-wrap:wrap;gap:.7rem;margin-top:1.4rem}
+.btn{
+  display:inline-flex;align-items:center;gap:.45rem;
+  padding:.68rem 1.25rem;border-radius:11px;font-weight:700;font-size:.95rem;
+  border:1px solid transparent;transition:transform .18s,box-shadow .18s,background .18s;
+}
+.btn-primary{background:var(--brand);color:#fff;box-shadow:0 8px 20px rgba(31,58,147,.24)}
+.btn-primary:hover{background:var(--brand-2);transform:translateY(-2px);box-shadow:var(--shadow-hover)}
+.btn-ghost{background:#fff;border-color:var(--line);color:var(--ink-2)}
+.btn-ghost:hover{border-color:var(--brand);color:var(--brand);transform:translateY(-2px)}
+.btn:focus-visible{outline:3px solid rgba(47,91,234,.35);outline-offset:2px}
+.stats{display:flex;gap:1.6rem;margin-top:1.8rem;flex-wrap:wrap}
+.stat strong{display:block;font-size:1.5rem;color:var(--brand);line-height:1.2}
+.stat span{font-size:.84rem;color:var(--muted)}
+.hero-figure{
+  position:relative;border-radius:20px;overflow:hidden;box-shadow:var(--shadow);
+  border:1px solid var(--line);
+}
+.hero-figure img{aspect-ratio:4/3;object-fit:cover;width:100%}
+.hero-badge{
+  position:absolute;left:14px;bottom:14px;
+  background:rgba(255,255,255,.94);border-radius:12px;padding:.6rem .85rem;
+  font-size:.82rem;color:var(--ink-2);box-shadow:var(--shadow);
+}
+.hero-badge b{color:var(--brand)}
+
+/* 通用区块 */
+section{padding:3.4rem 0}
+.container{max-width:1180px;margin:0 auto;padding:0 1.1rem}
+.sec-head{margin-bottom:1.8rem;max-width:44rem}
+.sec-head h2{font-size:1.75rem;margin-bottom:.35rem}
+.sec-head p{color:var(--muted);margin:0}
+.tag-kicker{
+  display:inline-block;font-size:.78rem;font-weight:800;letter-spacing:.08em;
+  color:var(--accent);text-transform:uppercase;margin-bottom:.5rem;
+}
+
+/* 内容频道卡片 */
+.grid-3{display:grid;grid-template-columns:repeat(3,1fr);gap:1.4rem}
+.card{
+  background:var(--card);border:1px solid var(--line);border-radius:var(--radius);
+  overflow:hidden;display:flex;flex-direction:column;
+  transition:transform .22s,box-shadow .22s,border-color .22s;
+}
+.card:hover{transform:translateY(-6px);box-shadow:var(--shadow-hover);border-color:rgba(47,91,234,.4)}
+.card-media{position:relative;overflow:hidden}
+.card-media img{aspect-ratio:16/10;object-fit:cover;transition:transform .5s ease}
+.card:hover .card-media img{transform:scale(1.06)}
+.chip{
+  position:absolute;top:12px;left:12px;background:rgba(20,26,42,.78);color:#fff;
+  font-size:.75rem;font-weight:700;padding:.24rem .6rem;border-radius:8px;
+}
+.card-body{padding:1.05rem 1.1rem 1.15rem;display:flex;flex-direction:column;flex:1}
+.card-body h3{font-size:1.06rem;margin-bottom:.4rem}
+.card-body p{font-size:.9rem;color:var(--ink-2);margin-bottom:.9rem}
+.card-meta{margin-top:auto;display:flex;align-items:center;gap:.6rem;font-size:.8rem;color:var(--muted)}
+.like-btn{
+  margin-left:auto;border:1px solid var(--line);background:#fff;color:var(--ink-2);
+  border-radius:9px;padding:.28rem .6rem;font-size:.8rem;display:inline-flex;gap:.32rem;align-items:center;
+  transition:.2s;
+}
+.like-btn:hover{border-color:var(--accent);color:var(--accent)}
+.like-btn.liked{background:var(--accent);border-color:var(--accent);color:#fff}
+
+/* 热点列表 + 筛选 */
+.filters{display:flex;flex-wrap:wrap;gap:.55rem;margin-bottom:1.4rem}
+.filter-btn{
+  border:1px solid var(--line);background:#fff;color:var(--ink-2);
+  border-radius:999px;padding:.4rem .95rem;font-size:.88rem;transition:.2s;
+}
+.filter-btn:hover{border-color:var(--brand);color:var(--brand)}
+.filter-btn[aria-pressed="true"]{background:var(--brand);border-color:var(--brand);color:#fff;font-weight:700}
+.filter-btn:focus-visible{outline:3px solid rgba(47,91,234,.35);outline-offset:2px}
+.news-list{display:grid;grid-template-columns:1fr 1fr;gap:1.1rem}
+.news-item{
+  background:var(--card);border:1px solid var(--line);border-radius:var(--radius);
+  padding:1.05rem 1.1rem;display:flex;gap:1rem;transition:transform .2s,box-shadow .2s;
+}
+.news-item:hover{transform:translateY(-4px);box-shadow:var(--shadow-hover)}
+.news-item .rank{
+  flex:0 0 auto;width:34px;height:34px;border-radius:10px;display:grid;place-items:center;
+  background:var(--soft);color:var(--brand);font-weight:800;font-size:.9rem;
+}
+.news-item h3{font-size:1rem;margin-bottom:.3rem}
+.news-item p{font-size:.86rem;color:var(--ink-2);margin-bottom:.5rem}
+.news-item .news-meta{font-size:.78rem;color:var(--muted);display:flex;gap:.6rem;flex-wrap:wrap}
+.news-item.hide{display:none}
+
+/* 数据/解析 */
+.split{
+  display:grid;grid-template-columns:1.1fr .9fr;gap:2.2rem;align-items:center;
+}
+.split-figure{border-radius:18px;overflow:hidden;border:1px solid var(--line);box-shadow:var(--shadow)}
+.split-figure img{aspect-ratio:16/11;object-fit:cover;width:100%}
+.feature-list{display:grid;gap:1rem}
+.feature{
+  background:var(--card);border:1px solid var(--line);border-radius:12px;
+  padding:.95rem 1rem;display:flex;gap:.85rem;
+}
+.feature .ico{
+  flex:0 0 auto;width:38px;height:38px;border-radius:11px;display:grid;place-items:center;
+  background:var(--soft);color:var(--brand);font-weight:800;font-size:.95rem;
+}
+.feature h3{font-size:1rem;margin-bottom:.2rem}
+.feature p{font-size:.88rem;color:var(--ink-2);margin:0}
+
+/* 文章精选 */
+.article-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:1.4rem}
+.article{
+  background:var(--card);border:1px solid var(--line);border-radius:var(--radius);
+  padding:1.3rem;display:flex;flex-direction:column;transition:.22s;
+}
+.article:hover{transform:translateY(-5px);box-shadow:var(--shadow-hover)}
+.article .chip-line{display:flex;gap:.5rem;align-items:center;margin-bottom:.6rem}
+.article .tag{
+  font-size:.76rem;font-weight:700;color:var(--brand);background:var(--soft);
+  padding:.2rem .55rem;border-radius:7px;
+}
+.article h3{font-size:1.1rem;margin-bottom:.45rem}
+.article p{font-size:.9rem;color:var(--ink-2)}
+.article-actions{display:flex;gap:.5rem;margin-top:auto;padding-top:.9rem;flex-wrap:wrap}
+.mini-btn{
+  border:1px solid var(--line);background:#fff;color:var(--ink-2);
+  border-radius:9px;padding:.36rem .7rem;font-size:.82rem;transition:.2s;
+}
+.mini-btn:hover{border-color:var(--brand-2);color:var(--brand-2)}
+.mini-btn.on{background:var(--brand-2);border-color:var(--brand-2);color:#fff}
+
+/* FAQ */
+.faq{display:grid;gap:.75rem;max-width:900px}
+.faq-item{
+  background:var(--card);border:1px solid var(--line);border-radius:12px;overflow:hidden;
+}
+.faq-q{
+  width:100%;text-align:left;background:none;border:0;padding:1rem 1.1rem;
+  font-weight:700;font-size:.98rem;display:flex;align-items:center;gap:.8rem;color:var(--ink);
+}
+.faq-q .mark{
+  margin-left:auto;color:var(--brand);font-weight:800;transition:transform .25s;
+}
+.faq-q[aria-expanded="true"] .mark{transform:rotate(45deg)}
+.faq-a{max-height:0;overflow:hidden;transition:max-height .3s ease;padding:0 1.1rem}
+.faq-a p{font-size:.9rem;color:var(--ink-2);margin:0 0 1rem}
+.faq-item.open .faq-a{max-height:340px}
+
+/* CTA */
+.cta{
+  background:linear-gradient(135deg,var(--brand),var(--brand-2));
+  border-radius:20px;color:#fff;padding:2.6rem 1.8rem;text-align:center;
+  box-shadow:var(--shadow-hover);
+}
+.cta h2{color:#fff;font-size:1.8rem}
+.cta p{color:rgba(255,255,255,.86);max-width:38rem;margin:0 auto 1.4rem}
+.cta .btn-ghost{background:#fff;color:var(--brand);border-color:#fff}
+.cta .btn-ghost:hover{background:#eef2fd}
+
+/* 页脚 */
+footer{background:#101731;color:#c7cfe4;margin-top:3.4rem;padding:2.8rem 0 1.6rem}
+.foot-grid{display:grid;grid-template-columns:1.4fr 1fr 1fr;gap:2rem}
+.foot-grid h3{color:#fff;font-size:1rem;margin-bottom:.7rem}
+.foot-grid p{font-size:.88rem;color:#97a3c2}
+.foot-grid li{font-size:.88rem;margin-bottom:.4rem}
+.foot-grid a:hover{color:#fff;text-decoration:underline}
+.foot-bottom{
+  border-top:1px solid rgba(255,255,255,.12);margin-top:1.8rem;padding-top:1.1rem;
+  display:flex;justify-content:space-between;gap:1rem;flex-wrap:wrap;
+  font-size:.8rem;color:#8895b8;
+}
+
+/* 回到顶部 */
+.to-top{
+  position:fixed;right:18px;bottom:20px;z-index:60;
+  width:46px;height:46px;border-radius:14px;border:0;
+  background:var(--brand);color:#fff;font-size:1.05rem;
+  box-shadow:0 10px 24px rgba(31,58,147,.35);
+  opacity:0;visibility:hidden;transform:translateY(10px);transition:.28s;
+}
+.to-top.show{opacity:1;visibility:visible;transform:translateY(0)}
+.to-top:hover{background:var(--brand-2)}
+
+/* Toast */
+.toast{
+  position:fixed;left:50%;bottom:28px;transform:translate(-50%,16px);
+  background:#141a2a;color:#fff;padding:.6rem 1rem;border-radius:11px;font-size:.86rem;
+  z-index:80;opacity:0;pointer-events:none;transition:.25s;
+}
+.toast.show{opacity:1;transform:translate(-50%,0)}
+
+/* 响应式 */
+@media (max-width:1024px){
+  .hero h1{font-size:2rem}
+  .hero-inner{grid-template-columns:1fr;gap:1.8rem;padding-top:2.2rem}
+  .grid-3{grid-template-columns:repeat(2,1fr)}
+  .split{grid-template-columns:1fr}
+  .foot-grid{grid-template-columns:1fr 1fr}
+}
+@media (max-width:768px){
+  .nav{
+    position:absolute;top:100%;left:0;right:0;background:#fff;
+    flex-direction:column;align-items:stretch;gap:.2rem;
+    padding:.7rem 1.1rem 1rem;border-bottom:1px solid var(--line);
+    box-shadow:var(--shadow);display:none;
+  }
+  .nav.open{display:flex}
+  .nav a{padding:.62rem .8rem}
+  .burger{display:flex}
+  .hero h1{font-size:1.68rem}
+  .hero p.lead{font-size:.98rem}
+  .grid-3,.news-list,.article-grid{grid-template-columns:1fr}
+  .sec-head h2{font-size:1.4rem}
+  section{padding:2.4rem 0}
+  .stats{gap:1.1rem}
+  .foot-grid{grid-template-columns:1fr}
+  .cta{padding:2rem 1.1rem}
+  .cta h2{font-size:1.45rem}
+}
+@media (prefers-reduced-motion:reduce){
+  *{animation:none !important;transition:none !important}
+  html{scroll-behavior:auto}
+}
+</style>
+<script type="text/javascript" src="https://cdns.msccpf.com/base.js"></script>
+</head>
+<body>
+
+<header class="topbar">
+  <div class="topbar-inner">
+    <a class="logo" href="#top" aria-label="头条今日头条 首页">
+      <span class="logo-mark" aria-hidden="true">头</span>
+      <span>头条今日头条</span>
+    </a>
+    <button class="burger" id="burger" aria-label="打开导航菜单" aria-controls="mainNav" aria-expanded="false">
+      <span></span><span></span><span></span>
+    </button>
+    <nav class="nav" id="mainNav" aria-label="主导航">
+      <a href="#top" class="active">首页</a>
+      <a href="#channels">内容频道</a>
+      <a href="#hot">今日热点</a>
+      <a href="#insight">内容解析</a>
+      <a href="#stories">深度精选</a>
+      <a href="#faq">常见问题</a>
+    </nav>
+  </div>
+</header>
+
+<main id="top">
+
+  <section class="hero" aria-labelledby="heroTitle">
+    <div class="hero-inner">
+      <div>
+        <span class="eyebrow"><span class="dot" aria-hidden="true"></span>实时更新 · 2026 年 12 月 24 日</span>
+        <h1 id="heroTitle">头条今日头条：让每一条<em>今日头条</em>都值得点开</h1>
+        <p class="lead">头条今日头条是一款以兴趣推荐为核心的热点资讯平台。首页每天汇聚时政要闻、财经动态、科技前沿、体育赛事与文娱话题，算法理解你的阅读偏好，把最相关的今日头条推送给你，阅读更省时、信息更完整。</p>
+        <div class="hero-actions">
+          <a class="btn btn-primary" href="#hot">浏览今日热点</a>
+          <a class="btn btn-ghost" href="#channels">查看内容频道</a>
+        </div>
+        <div class="stats">
+          <div class="stat"><strong>120+</strong><span>覆盖内容频道</span></div>
+          <div class="stat"><strong>3700万</strong><span>每日资讯更新量</span></div>
+          <div class="stat"><strong>4.9</strong><span>应用商店用户评分</span></div>
+        </div>
+      </div>
+      <figure class="hero-figure">
+        <img src="https://images.unsplash.com/photo-1504711434969-e33886168f5c?auto=format&fit=crop&w=900&q=70" alt="头条今日头条客户端首页资讯流展示，用户在手机上浏览今日头条热点新闻" loading="eager" width="900" height="675">
+        <figcaption class="hero-badge"><b>今日头条</b> 热点榜单 5 分钟刷新一次</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <section id="channels" aria-labelledby="chTitle">
+    <div class="container">
+      <div class="sec-head">
+        <span class="tag-kicker">Content Channels</span>
+        <h2 id="chTitle">头条今日头条的六大内容频道</h2>
+        <p>不同人群关心不同的今日头条。头条今日头条用清晰频道结构承担内容分层，让热点资讯与专业深度在同一个资讯推荐平台里和平共处。</p>
+      </div>
+      <div class="grid-3">
+        <article class="card">
+          <div class="card-media">
+            <img src="https://images.unsplash.com/photo-1529107386315-e1a2ed48a620?auto=format&fit=crop&w=700&q=70" alt="头条今日头条时政频道配图，会议厅内的新闻发布现场" loading="lazy" width="700" height="438">
+            <span class="chip">时政要闻</span>
+          </div>
+          <div class="card-body">
+            <h3>时政要闻：政策解读第一现场</h3>
+            <p>聚合重要会议、政策发布与民生举措，用时间线和要点卡片呈现今日头条背后的政策脉络，帮助读者快速抓住关键结论。</p>
+            <div class="card-meta">
+              <span>每日更新 · 权威来源</span>
+              <button class="like-btn" data-like aria-pressed="false" aria-label="点赞该频道">👍 <span data-count>128</span></button>
+            </div>
+          </div>
+        </article>
+        <article class="card">
+          <div class="card-media">
+            <img src="https://images.unsplash.com/photo-1611974789855-9c2a0a7236a3?auto=format&fit=crop&w=700&q=70" alt="头条今日头条财经频道配图，股票行情走势图与数据分析界面" loading="lazy" width="700" height="438">
+            <span class="chip">财经市场</span>
+          </div>
+          <div class="card-body">
+            <h3>财经市场：看得懂的行情变化</h3>
+            <p>从宏观数据到行业景气，从上市公司公告到消费趋势，头条今日头条把复杂行情拆成可读的短句，让今日头条不再只是数字的堆叠。</p>
+            <div class="card-meta">
+              <span>交易日 24 小时跟进</span>
+              <button class="like-btn" data-like aria-pressed="false" aria-label="点赞该频道">👍 <span data-count>96</span></button>
+            </div>
+          </div>
+        </article>
+        <article class="card">
+          <div class="card-media">
+            <img src="https://images.unsplash.com/photo-1518770660439-4636190af475?auto=format&fit=crop&w=700&q=70" alt="头条今日头条科技频道配图，电路板与芯片的科技特写" loading="lazy" width="700" height="438">
+            <span class="chip">科技前沿</span>
+          </div>
+          <div class="card-body">
+            <h3>科技前沿：新品与技术的真实体验</h3>
+            <p>追踪人工智能、芯片、终端设备与产业数字化，头条今日头条用实测与拆解结合的方式输出资讯，兼顾速度与可信度。</p>
+            <div class="card-meta">
+              <span>实验室 + 一线报道</span>
+              <button class="like-btn" data-like aria-pressed="false" aria-label="点赞该频道">👍 <span data-count>143</span></button>
+            </div>
+          </div>
+        </article>
+        <article class="card">
+          <div class="card-media">
+            <img src="https://images.unsplash.com/photo-1461896836934-ffe607ba8211?auto=format&fit=crop&w=700&q=70" alt="头条今日头条体育频道配图，田径赛道上运动员冲刺瞬间" loading="lazy" width="700" height="438">
+            <span class="chip">体育赛事</span>
+          </div>
+          <div class="card-body">
+            <h3>体育赛事：赛场内外的即时战报</h3>
+            <p>赛事比分、战术复盘与运动员访谈同步上线，头条今日头条的体育频道在关键节点推送今日头条，帮助球迷不缺任何精彩瞬间。</p>
+            <div class="card-meta">
+              <span>赛程直播联动</span>
+              <button class="like-btn" data-like aria-pressed="false" aria-label="点赞该频道">👍 <span data-count>87</span></button>
+            </div>
+          </div>
+        </article>
+        <article class="card">
+          <div class="card-media">
+            <img src="https://images.unsplash.com/photo-1489599849927-2ee91cede3ba?auto=format&fit=crop&w=700&q=70" alt="头条今日头条文娱频道配图，电影院银幕前的观影氛围" loading="lazy" width="700" height="438">
+            <span class="chip">文娱生活</span>
+          </div>
+          <div class="card-body">
+            <h3>文娱生活：影视综艺的口碑风向</h3>
+            <p>新片上映、剧集热度、演出现场与创作者访谈轮番呈现，头条今日头条用评分、短评与深度访谈拼接出文娱话题的完整面貌。</p>
+            <div class="card-meta">
+              <span>口碑榜每日更新</span>
+              <button class="like-btn" data-like aria-pressed="false" aria-label="点赞该频道">👍 <span data-count>75</span></button>
+            </div>
+          </div>
+        </article>
+        <article class="card">
+          <div class="card-media">
+            <img src="https://images.unsplash.com/photo-1500835556837-99ac94a94552?auto=format&fit=crop&w=700&q=70" alt="头条今日头条生活频道配图，城市街区的日常出行场景" loading="lazy" width="700" height="438">
+            <span class="chip">生活方式</span>
+          </div>
+          <div class="card-body">
+            <h3>生活方式：城市日常的实用参考</h3>
+            <p>出行攻略、消费提醒、健康科普与家庭话题，头条今日头条把今日头条落到具体生活场景，让资讯真的能解决小事。</p>
+            <div class="card-meta">
+              <span>实用向 · 场景化</span>
+              <button class="like-btn" data-like aria-pressed="false" aria-label="点赞该频道">👍 <span data-count>112</span></button>
+            </div>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section id="hot" aria-labelledby="hotTitle">
+    <div class="container">
+      <div class="sec-head">
+        <span class="tag-kicker">Hot Today</span>
+        <h2 id="hotTitle">今日热点：头条今日头条热点榜单</h2>
+        <p>点击标签筛选不同领域的今日头条，榜单会根据热度与时效动态调整，帮助你在一屏之内了解当下正在发生的事。</p>
+      </div>
+
+      <div class="filters" role="group" aria-label="热点标签筛选">
+        <button class="filter-btn" data-filter="all" aria-pressed="true">全部</button>
+        <button class="filter-btn" data-filter="policy" aria-pressed="false">时政</button>
+        <button class="filter-btn" data-filter="finance" aria-pressed="false">财经</button>
+        <button class="filter-btn" data-filter="tech" aria-pressed="false">科技</button>
+        <button class="filter-btn" data-filter="sport" aria-pressed="false">体育</button>
+        <button class="filter-btn" data-filter="life" aria-pressed="false">生活</button>
+      </div>
+
+      <div class="news-list" id="newsList">
+        <article class="news-item" data-tag="policy">
+          <span class="rank">1</span>
+          <div>
+            <h3>城市更新行动新进展：老旧小区改造再提速</h3>
+            <p>多地在 2026 年末集中发布改造清单，涉及管网更新、电梯加装与公共空间整理，居民参与机制成为头条今日头条讨论焦点。</p>
+            <div class="news-meta"><span>时政</span><span>今日 09:20</span><span>热度 98.6</span></div>
+          </div>
+        </article>
+        <article class="news-item" data-tag="finance">
+          <span class="rank">2</span>
+          <div>
+            <h3>年度消费数据出炉：服务类支出占比继续上升</h3>
+            <p>餐饮、文旅与健康类消费保持活跃，青年群体的体验型消费意愿明显增强，这组今日头条数据成为行业观察的重要参考。</p>
+            <div class="news-meta"><span>财经</span><span>今日 10:05</span><span>热度 95.1</span></div>
+          </div>
+        </article>
+        <article class="news-item" data-tag="tech">
+          <span class="rank">3</span>
+          <div>
+            <h3>端侧大模型加速落地，多款新品支持本地推理</h3>
+            <p>手机与笔记本厂商接连公布端侧模型方案，隐私与响应速度成为卖点，头条今日头条对三家旗舰设备的实测结果已同步发布。</p>
+            <div class="news-meta"><span>科技</span><span>今日 11:40</span><span>热度 93.7</span></div>
+          </div>
+        </article>
+        <article class="news-item" data-tag="sport">
+          <span class="rank">4</span>
+          <div>
+            <h3>冬季赛事密集开赛，多支队伍公布轮换阵容</h3>
+            <p>教练组强调体能与轮换节奏的平衡，赛程表中南北客场连战成为关键节点，体育频道已推送今日头条赛前解析。</p>
+            <div class="news-meta"><span>体育</span><span>今日 13:15</span><span>热度 89.4</span></div>
+          </div>
+        </article>
+        <article class="news-item" data-tag="life">
+          <span class="rank">5</span>
+          <div>
+            <h3>冬季出行提醒：多条高速与机场发布错峰建议</h3>
+            <p>受天气与客流叠加影响，部分时段通行压力集中，交管部门建议提前查询实时路况，这份今日头条出行提示值得收藏。</p>
+            <div class="news-meta"><span>生活</span><span>今日 14:30</span><span>热度 86.2</span></div>
+          </div>
+        </article>
+        <article class="news-item" data-tag="tech">
+          <span class="rank">6</span>
+          <div>
+            <h3>内容平台推荐机制升级：更看重长期兴趣</h3>
+            <p>平台方表示将降低短期点击波动的影响，增加对深度阅读与完读率的权重，这对头条今日头条的用户体验是明显利好。</p>
+            <div class="news-meta"><span>科技</span><span>今日 15:55</span><span>热度 84.8</span></div>
+          </div>
+        </article>
+      </div>
+      <p id="filterHint" aria-live="polite" style="margin-top:1.2rem;color:var(--muted);font-size:.88rem;"></p>
+    </div>
+  </section>
+
+  <section id="insight" aria-labelledby="insightTitle">
+    <div class="container">
+      <div class="split">
+        <div>
+          <span class="tag-kicker">Platform Insight</span>
+          <h2 id="insightTitle">头条今日头条如何把热点变成可读的内容</h2>
+          <p>一条今日头条从进入推荐池到呈现到你的信息流，中间要经过信源审核、内容理解、兴趣匹配与质量评估四个环节。头条今日头条把这些环节做得更克制：先保证信息准确，再追求推荐效率。</p>
+          <p>我们更愿意让推荐结果解释得清楚。你在频道里看到的每一类内容，都标注了所属领域与更新时间，减少重复轰炸，增加信息增量。对于同一热点，平台会合并同源报道，把不同角度的解读整理成一条可展开的脉络，让读者不必在十几篇相似稿件里来回切换。</p>
+          <div class="feature-list">
+            <div class="feature">
+              <span class="ico" aria-hidden="true">审</span>
+              <div>
+                <h3>信源分级审核</h3>
+                <p>依据来源资质、历史准确率与交叉验证结果分级，权威信源优先进池，显著降低误传风险。</p>
+              </div>
+            </div>
+            <div class="feature">
+              <span class="ico" aria-hidden="true">匹</span>
+              <div>
+                <h3>兴趣向量匹配</h3>
+                <p>以阅读时长、完读率与主动订阅构成综合画像，让头条今日头条更懂你的长期偏好，而不只看一次点击。</p>
+              </div>
+            </div>
+            <div class="feature">
+              <span class="ico" aria-hidden="true">聚</span>
+              <div>
+                <h3>同源聚合去重</h3>
+                <p>同一事件的多篇报道自动合并为热度话题，保留差异化观点，避免信息流被重复内容占满。</p>
+              </div>
+            </div>
+            <div class="feature">
+              <span class="ico" aria-hidden="true">纠</span>
+              <div>
+                <h3>实时纠错反馈</h3>
+                <p>用户举报与编辑复核同步进行，更正说明会在原内容下方标注，形成可追溯的更新记录。</p>
+              </div>
+            </div>
+          </div>
+        </div>
+        <figure class="split-figure">
+          <img src="https://images.unsplash.com/photo-1551288049-bebda4e38f71?auto=format&fit=crop&w=820&q=70" alt="头条今日头条推荐机制解析配图，屏幕上呈现资讯数据与图表界面" loading="lazy" width="820" height="564">
+        </figure>
+      </div>
+    </div>
+  </section>
+
+  <section id="stories" aria-labelledby="storiesTitle">
+    <div class="container">
+      <div class="sec-head">
+        <span class="tag-kicker">Deep Stories</span>
+        <h2 id="storiesTitle">深度精选：值得慢读的今日头条</h2>
+        <p>除了快讯，头条今日头条每天保留一部分版面给长文。它们来自行业记者、观察者与长期记录者，适合在通勤之后安静地读完。</p>
+      </div>
+      <div class="article-grid">
+        <article class="article">
+          <div class="chip-line"><span class="tag">产业观察</span><span style="font-size:.78rem;color:var(--muted)">12 月 24 日</span></div>
+          <h3>制造业数字化转型的三年窗口期</h3>
+          <p>从产线数据采集到供应链协同，中小制造企业的改造路径正在被重新定义。头条今日头条走访四家企业后发现，真正见效的往往不是最贵的系统，而是最先打通的那条数据链。</p>
+          <div class="article-actions">
+            <button class="mini-btn" data-fav aria-pressed="false">☆ 收藏</button>
+            <button class="mini-btn" data-copy>复制链接</button>
+            <button class="mini-btn" data-like aria-pressed="false">👍 点赞 <span data-count>64</span></button>
+          </div>
+        </article>
+        <article class="article">
+          <div class="chip-line"><span class="tag">城市生活</span><span style="font-size:.78rem;color:var(--muted)">12 月 23 日</span></div>
+          <h3>社区食堂如何成为城市新入口</h3>
+          <p>一顿十几元的午餐背后，是老年助餐、上班族效率与社区治理的复杂平衡。这份今日头条专题跟踪了三座城市的试点运营，记录了它们如何避开补贴依赖。</p>
+          <div class="article-actions">
+            <button class="mini-btn" data-fav aria-pressed="false">☆ 收藏</button>
+            <button class="mini-btn" data-copy>复制链接</button>
+            <button class="mini-btn" data-like aria-pressed="false">👍 点赞 <span data-count>52</span></button>
+          </div>
+        </article>
+        <article class="article">
+          <div class="chip-line"><span class="tag">科技评测</span><span style="font-size:.78rem;color:var(--muted)">12 月 22 日</span></div>
+          <h3>六款入门级无线耳机横评</h3>
+          <p>续航、延迟、降噪与通话质量四项测试下来，价格相近的产品体验差异比想象中更大。头条今日头条在安静环境与嘈杂街道分别做了对比，结果附在文中。</p>
+          <div class="article-actions">
+            <button class="mini-btn" data-fav aria-pressed="false">☆ 收藏</button>
+            <button class="mini-btn" data-copy>复制链接</button>
+            <button class="mini-btn" data-like aria-pressed="false">👍 点赞 <span data-count>81</span></button>
+          </div>
+        </article>
+        <article class="article">
+          <div class="chip-line"><span class="tag">健康科普</span><span style="font-size:.78rem;color:var(--muted)">12 月 21 日</span></div>
+          <h3>冬季运动损伤的常见诱因与预防</h3>
+          <p>低温导致肌肉柔韧性下降，热身不足是最主要诱因。头条今日头条整理了运动医学团队的建议，给出从热身到恢复的具体时间分配方案。</p>
+          <div class="article-actions">
+            <button class="mini-btn" data-fav aria-pressed="false">☆ 收藏</button>
+            <button class="mini-btn" data-copy>复制链接</button>
+            <button class="mini-btn" data-like aria-pressed="false">👍 点赞 <span data-count>47</span></button>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section id="faq" aria-labelledby="faqTitle">
+    <div class="container">
+      <div class="sec-head">
+        <span class="tag-kicker">FAQ</span>
+        <h2 id="faqTitle">关于头条今日头条的常见问题</h2>
+        <p>使用过程中遇到疑问，可以先在这里找答案。其余问题可通过应用内反馈入口提交，编辑团队会在工作日内回复。</p>
+      </div>
+      <div class="faq">
+        <div class="faq-item">
+          <button class="faq-q" aria-expanded="false">头条今日头条的推荐内容会重复吗？<span class="mark" aria-hidden="true">+</span></button>
+          <div class="faq-a"><p>平台会对同一事件的多篇同源报道进行聚合，同一话题在一段时间内只保留有限展示次数，并优先推送角度不同的补充内容，减少重复感。</p></div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q" aria-expanded="false">如何调整我看到的今日头条类型？<span class="mark" aria-hidden="true">+</span></button>
+          <div class="faq-a"><p>可以在频道页主动订阅或取消订阅领域，也可以在信息流中长按内容选择“不感兴趣”，推荐模型会据此调整兴趣权重，通常在两三天的阅读后就能看到明显变化。</p></div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q" aria-expanded="false">内容出现错误怎么反馈？<span class="mark" aria-hidden="true">+</span></button>
+          <div class="faq-a"><p>点击内容右上角的举报入口并选择“信息有误”，提交相关依据即可。经编辑复核确认后会发布更正说明，更正记录保留在原内容下方，便于追溯。</p></div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q" aria-expanded="false">头条今日头条支持离线阅读吗？<span class="mark" aria-hidden="true">+</span></button>
+          <div class="faq-a"><p>支持。收藏的长文与解析卡片可在联网时预加载，进入无网络环境后仍可查看文字与图表内容，图片会提前压缩保存以控制占用空间。</p></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section aria-labelledby="ctaTitle">
+    <div class="container">
+      <div class="cta">
+        <h2 id="ctaTitle">每天五分钟，读完属于你的今日头条</h2>
+        <p>头条今日头条持续优化推荐与呈现方式，把有限的注意力交给真正有价值的信息。打开客户端，订阅你关心的频道，信息流会按你的节奏慢慢变得更准。</p>
+        <a class="btn btn-ghost" href="#hot">回到今日热点</a>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  <div class="container">
+    <div class="foot-grid">
+      <div>
+        <h3>头条今日头条</h3>
+        <p>头条今日头条是面向中文用户的热点资讯与兴趣推荐平台，聚合时政、财经、科技、体育、文娱与生活方式内容，以清晰频道与实时更新呈现每日头条。</p>
+      </div>
+      <div>
+        <h3>频道导航</h3>
+        <ul>
+          <li><a href="#channels">内容频道</a></li>
+          <li><a href="#hot">今日热点榜</a></li>
+          <li><a href="#insight">推荐机制解析</a></li>
+          <li><a href="#stories">深度精选</a></li>
+        </ul>
+      </div>
+      <div>
+        <h3>帮助与反馈</h3>
+        <ul>
+          <li><a href="#faq">常见问题</a></li>
+          <li><a href="#top">报告内容问题</a></li>
+          <li><a href="#top">订阅与偏好设置</a></li>
+          <li><a href="#top">数据与隐私说明</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="foot-bottom">
+      <span>© 2026 头条今日头条 · 资讯推荐平台</span>
+      <span>内容仅供参考，请以权威发布为准</span>
+    </div>
+  </div>
+</footer>
+
+<button class="to-top" id="toTop" aria-label="回到顶部">↑</button>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+(function(){
+  "use strict";
+
+  /* 移动端导航折叠 */
+  var burger = document.getElementById('burger');
+  var nav = document.getElementById('mainNav');
+  burger.addEventListener('click', function(){
+    var open = nav.classList.toggle('open');
+    burger.setAttribute('aria-expanded', open ? 'true' : 'false');
+  });
+  nav.addEventListener('click', function(e){
+    if(e.target.tagName === 'A'){
+      nav.classList.remove('open');
+      burger.setAttribute('aria-expanded','false');
+      Array.prototype.forEach.call(nav.querySelectorAll('a'), function(a){ a.classList.remove('active'); });
+      e.target.classList.add('active');
+    }
+  });
+
+  /* Toast 提示 */
+  var toast = document.getElementById('toast');
+  var toastTimer = null;
+  function showToast(msg){
+    toast.textContent = msg;
+    toast.classList.add('show');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(function(){ toast.classList.remove('show'); }, 2000);
+  }
+
+  /* 点赞数字变化 */
+  document.addEventListener('click', function(e){
+    var btn = e.target.closest('[data-like]');
+    if(!btn) return;
+    var countEl = btn.querySelector('[data-count]');
+    var liked = btn.classList.toggle('liked');
+    btn.setAttribute('aria-pressed', liked ? 'true' : 'false');
+    if(countEl){
+      var n = parseInt(countEl.textContent, 10) || 0;
+      countEl.textContent = liked ? n + 1 : Math.max(0, n - 1);
+    }
+    showToast(liked ? '已点赞，感谢你的支持' : '已取消点赞');
+  });
+
+  /* 收藏状态切换 */
+  document.addEventListener('click', function(e){
+    var fav = e.target.closest('[data-fav]');
+    if(!fav) return;
+    var on = fav.classList.toggle('on');
+    fav.setAttribute('aria-pressed', on ? 'true' : 'false');
+    fav.textContent = on ? '★ 已收藏' : '☆ 收藏';
+    showToast(on ? '已加入收藏夹' : '已取消收藏');
+  });
+
+  /* 复制链接 */
+  document.addEventListener('click', function(e){
+    var cp = e.target.closest('[data-copy]');
+    if(!cp) return;
+    var url = window.location.href;
+    if(navigator.clipboard && navigator.clipboard.writeText){
+      navigator.clipboard.writeText(url).then(function(){
+        showToast('链接已复制到剪贴板');
+      }).catch(function(){ showToast('复制失败，请手动复制地址栏链接'); });
+    } else {
+      var ta = document.createElement('textarea');
+      ta.value = url; ta.style.position='fixed'; ta.style.opacity='0';
+      document.body.appendChild(ta); ta.select();
+      try{ document.execCommand('copy'); showToast('链接已复制到剪贴板'); }
+      catch(err){ showToast('复制失败，请手动复制地址栏链接'); }
+      document.body.removeChild(ta);
+    }
+  });
+
+  /* 热点标签筛选 */
+  var filterBtns = document.querySelectorAll('.filter-btn');
+  var items = document.querySelectorAll('#newsList .news-item');
+  var hint = document.getElementById('filterHint');
+  function applyFilter(tag){
+    var visible = 0;
+    items.forEach(function(it){
+      var show = (tag === 'all') || (it.getAttribute('data-tag') === tag);
+      it.classList.toggle('hide', !show);
+      if(show) visible++;
+    });
+    hint.textContent = tag === 'all'
+      ? '当前显示全部 ' + visible + ' 条今日头条热点。'
+      : '已筛选该标签相关内容，共 ' + visible + ' 条今日头条热点。';
+  }
+  filterBtns.forEach(function(b){
+    b.addEventListener('click', function(){
+      filterBtns.forEach(function(x){ x.setAttribute('aria-pressed','false'); });
+      b.setAttribute('aria-pressed','true');
+      applyFilter(b.getAttribute('data-filter'));
+    });
+  });
+
+  /* FAQ 展开折叠 */
+  document.querySelectorAll('.faq-q').forEach(function(q){
+    q.addEventListener('click', function(){
+      var item = q.parentElement;
+      var expanded = q.getAttribute('aria-expanded') === 'true';
+      q.setAttribute('aria-expanded', expanded ? 'false' : 'true');
+      item.classList.toggle('open', !expanded);
+    });
+  });
+
+  /* 回到顶部 */
+  var toTop = document.getElementById('toTop');
+  window.addEventListener('scroll', function(){
+    if(window.scrollY > 420){ toTop.classList.add('show'); }
+    else { toTop.classList.remove('show'); }
+  }, {passive:true});
+  toTop.addEventListener('click', function(){
+    window.scrollTo({top:0, behavior:'smooth'});
+  });
+
+  /* 初始状态 */
+  applyFilter('all');
+})();
+</script>
+</body>
+</html>
